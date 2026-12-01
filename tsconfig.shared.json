@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "outDir": "./dist/types/shared",
+    "rootDir": "./src/shared"
+  },
+  "include": ["src/shared/**/*.ts"]
+}

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5f0e6;
+  --card: #fcf9f2;
+  --ink: #181613;
+  --ink-muted: #5c554b;
+  --rule: #d8cfc0;
+  --vermilion: #c44229;
+  --sage: #1f6b48;
+  --brass: #b87d1e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+
+.font-mono-desk {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.desk-card {
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.desk-card-sm {
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.desk-btn {
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.desk-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.desk-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.desk-btn:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+.stamp-animate {
+  animation: stamp-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-enter {
+  animation: card-enter 180ms ease-out forwards;
+}
+
+/* Subtle paper grain grid via pure CSS (zero external images) */
+.paper-grid {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(24, 22, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 22, 19, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
